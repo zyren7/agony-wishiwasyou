@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agony · lyric code</title>
+<link rel="stylesheet" href="lyric-code.css">
+</head>
+<body>
+<script>
+window.SONG = {
+  title: "Agony - wishiwasyou",
+  audio: "audio.mp3",
+  start: -2,                       // 2s silent lead-in, then the song
+  // lyrics are typed in below (see the LYRICS block), timed by LINE_SECONDS
+  offset: 0,                       // nudge lyric timing in seconds: + = lyrics later, - = lyrics earlier
+  tabs: ["agony.js", "ache.js", "static.js"],
+  file: "agony.js",
+  problems: "0 problems",
+  colors: { accent: "#f2f2f2", cursor: "#ffffff", keys: "210,210,215", glow: "230,230,235" },
+  intro: [
+    { at: -1.6, code: [{ c: "cm", s: "// agony: running..." }] },
+    { at: -0.8, code: [{ c: "kw", s: "const" }, { c: "pu", s: " " }, { c: "key", s: "pain" }, { c: "pu", s: " = " }, { c: "kw", s: "await" }, { c: "pu", s: " " }, { c: "fn", s: "feel" }, { c: "pu", s: "(" }, { c: "str", s: "\"everything\"" }, { c: "pu", s: ");" }] }
+  ],
+  // words that glitch/glow when they appear in a lyric line (add or swap words to taste)
+  kinds: {
+    agony: { words: ["agony", "cry", "lies", "lovesick", "twisted", "hopeless", "hit", "run", "hurt", "pain"], style: "glitch", col: "235,235,240", amt: 0.35, bpm: 10, thump: true },
+    warm:   { words: ["love", "sleep", "here", "phone", "baby", "heart", "hold", "stay"], style: "glow", col: "225,225,232", bpm: 5 },
+    fade:   { words: ["alone", "over", "left", "another", "fun", "gone", "cold", "dark"], style: "glitch", col: "150,150,158", amt: 0.45, bpm: -6 }
+  },
+  // lyric word -> visual effect (rain, tear, fall, spot, shutter, crack, blink, ring, twist, bloom, impact, run, confetti, ash, echo)
+  fx: {
+    cry: "rain", lies: "tear", fell: "fall", alone: "spot", over: "shutter", agony: "crack",
+    sleep: "blink", phone: "ring", twisted: "twist", love: "bloom", lovesick: "bloom", baby: "bloom",
+    hit: "impact", run: "run", fun: "confetti", hopeless: "ash", another: "echo"
+  },
+  beats: [[0.81,0.4],[1.76,0.93],[2.32,0.32],[2.95,0.56],[3.66,0.56],[4.12,0.39],[4.59,0.54],[5.06,0.5],[5.54,0.36],[6.0,0.36],[6.47,0.41],[7.66,0.94],[8.13,0.79],[8.6,0.66],[9.31,0.9],[10.25,0.78],[10.97,0.89],[11.44,0.9],[11.9,0.92],[12.38,0.85],[12.85,0.87],[13.32,1.0],[14.26,0.94],[14.73,0.94],[15.21,0.83],[15.69,0.8],[16.15,0.6],[16.63,0.84],[17.09,0.8],[18.04,0.97],[18.52,0.8],[18.98,1.0],[19.69,0.86],[20.4,0.95],[20.87,0.95],[21.34,0.76],[21.82,0.86],[22.28,0.94],[22.76,0.81],[23.24,0.71],[23.71,0.63],[24.17,0.96],[24.65,0.76],[25.12,0.88],[25.59,0.74],[26.06,0.96],[26.54,0.68],[27.0,1.0],[27.48,0.79],[27.95,1.0],[28.42,0.62],[28.89,0.74],[29.36,0.89],[29.84,0.95],[30.3,0.76],[30.78,0.88],[31.25,0.59],[31.73,0.74],[32.19,0.6],[32.67,0.72],[33.17,0.71],[33.61,0.91],[34.09,0.85],[34.55,0.91],[35.03,0.89],[35.5,0.74],[35.97,0.69],[36.44,0.84],[36.91,0.7],[37.38,0.93],[37.86,0.27],[39.23,0.38],[39.74,0.84],[40.05,0.25],[40.6,0.29],[41.15,0.33],[41.63,0.78],[43.15,0.25],[43.53,0.72],[44.34,0.27],[45.05,0.28],[45.41,1.0],[45.88,0.81],[46.36,0.62],[46.82,0.67],[47.21,0.77],[47.78,0.88],[48.24,0.89],[48.7,0.72],[49.19,0.75],[49.66,1.0],[50.13,0.54],[50.61,0.75],[51.07,0.92],[51.55,0.91],[52.01,0.78],[52.49,0.77],[52.96,0.8],[53.45,0.64],[53.92,0.59],[54.61,0.98],[55.32,0.8],[55.81,0.81],[56.26,0.95],[56.74,0.9],[57.68,0.88],[58.15,0.95],[58.63,0.71],[59.09,0.89],[59.57,0.77]],
+  ending: {
+    mood: "sad",
+    after: 1.6, heartStops: 11, fadeAt: 13, powerOffAt: 16,
+    script: [
+      { at: 0.5, prompt: true, type: "node agony.js", cps: 12, cls: "cmdline" },
+      { at: 3.0, print: "dialing...", cls: "d" },
+      { at: 5.5, print: "Error: no answer", cls: "err", hit: { amt: 0.3, red: 0.4 }, status: '<span class="bad">1 problem</span>' },
+      { at: 9.0, prompt: true, type: "exit", cps: 6, cls: "cmdline" }
+    ]
+  }
+};
+</script>
+<script>
+/* ===================== LYRICS =====================
+   One line of text per lyric. A "" (empty string) is a pause between sections.
+   LINE_SECONDS = how long each lyric line stays on screen; FIRST_LINE = when the first line starts (seconds into the audio).
+   Lyrics feel late/slow? lower LINE_SECONDS. Early/fast? raise it. Whole thing early/late? change FIRST_LINE. */
+const LINE_SECONDS = 3.75;
+const FIRST_LINE   = 1.8;
+const LYRICS = [
+  "I feel all alone, don't make me cry.",
+  "I fell for all your lies.",
+  "You're over me, and I'm left here in agony.",
+  "And I feel all alone, and I can't sleep.",
+  "You found another me.",
+  "You're over me, and I'm left here in agony.",
+  "",
+  "I'm lovesick, baby, just pick up your phone.",
+  "You're twisted, I know that you're not alone.",
+  "You think you'd hit it and then run.",
+  "You said you had your fun.",
+  "I'm hopeless for your love.",
+  "And I can't sleep unless you're here with me.",
+  "",
+  "I feel all alone, don't make me cry.",
+  "I fell for all your lies.",
+  "You're over me, and I'm left here in agony.",
+  "And I feel all alone, and I can't sleep.",
+  "You found another me.",
+  "You're over me, and I'm left here in agony.",
+  "",
+  "I can't sleep unless you're here with me.",
+  "I can't sleep unless you're here with me.",
+  "I can't sleep unless you're here with me.",
+  "I can't sleep unless you're here with me.",
+  "",
+  "I feel all alone, don't make me cry.",
+  "I fell for all your lies.",
+  "You're over me, and I'm left here in agony.",
+  "And I feel all alone, and I can't sleep.",
+  "You found another me.",
+  "You're over me, and I'm left here in agony.",
+  "",
+  "I can't sleep unless you're here with me.",
+  "I can't sleep unless you're here with me."
+];
+(() => {
+  let t = FIRST_LINE, out = [];
+  const stamp = s => `[${String(Math.floor(s / 60)).padStart(2, "0")}:${(s % 60).toFixed(2).padStart(5, "0")}]`;
+  for (const line of LYRICS) {
+    out.push(stamp(t) + line);
+    t += line ? LINE_SECONDS : LINE_SECONDS / 2;
+  }
+  out.push(stamp(t));                // closing blank so the ending starts after the last line
+  window.SONG.lrc = out.join("\n");
+})();
+</script>
+<script src="lyric-code.js"></script>
+<script src="lyric-fx.js"></script>
+</body>
+</html>
